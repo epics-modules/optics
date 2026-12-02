@@ -26,27 +26,27 @@ dbLoadTemplate("substitutions/vmas.substitutions","P=$(PREFIX),S=$(S),YAW=$(YAW)
 ########################################################################
 # Set the weighting to account for the angle of the diagonal stage
 # used in the slits (14 degrees).  
-doAfterIocInit("dbpf('$(PREFIX)$(S):hCenterC1', '1.0')")
-doAfterIocInit("dbpf('$(PREFIX)$(S):hCenterC2', '0.97029573')")
-doAfterIocInit("dbpf('$(PREFIX)$(S):vCenterC1', '0.0')")
-doAfterIocInit("dbpf('$(PREFIX)$(S):vCenterC2', '0.24192189')")
+afterIocRunning("dbpf('$(PREFIX)$(S):hCenterC1', '1.0')")
+afterIocRunning("dbpf('$(PREFIX)$(S):hCenterC2', '0.97029573')")
+afterIocRunning("dbpf('$(PREFIX)$(S):vCenterC1', '0.0')")
+afterIocRunning("dbpf('$(PREFIX)$(S):vCenterC2', '0.24192189')")
 
 ########################################################################
 # C1 = aperture size when mask fully open
 # C2 = ratio of edge separation to motor lever arm 
 
 #Canted: Using Motor coord: 0.8923; Using encoder coord: 1.235
-#doAfterIocInit("dbpf('$(PREFIX)$(S):hSizeC1', '4')")
-#doAfterIocInit("dbpf('$(PREFIX)$(S):hSizeC2', '1.235')")
+#afterIocRunning("dbpf('$(PREFIX)$(S):hSizeC1', '4')")
+#afterIocRunning("dbpf('$(PREFIX)$(S):hSizeC2', '1.235')")
 
 #HHL: Using Motor coord: 1.335; Using encoder coord: 1.847
-doAfterIocInit("dbpf('$(PREFIX)$(S):hSizeC1', '2')")
-doAfterIocInit("dbpf('$(PREFIX)$(S):hSizeC2', '1.847')")
+afterIocRunning("dbpf('$(PREFIX)$(S):hSizeC1', '2')")
+afterIocRunning("dbpf('$(PREFIX)$(S):hSizeC2', '1.847')")
 
 #Canted: Using Motor coord: 0.3553; Using encoder coord: 0.621  
-#doAfterIocInit("dbpf('$(PREFIX)$(S):vSizeC1', '3')")
-#doAfterIocInit("dbpf('$(PREFIX)$(S):vSizeC2', '0.621')")
+#afterIocRunning("dbpf('$(PREFIX)$(S):vSizeC1', '3')")
+#afterIocRunning("dbpf('$(PREFIX)$(S):vSizeC2', '0.621')")
 
 #HHL: Using Motor coord: 0.514; Using encoder coord: 1.098
-doAfterIocInit("dbpf('$(PREFIX)$(S):vSizeC1', '2')")
-doAfterIocInit("dbpf('$(PREFIX)$(S):vSizeC2', '1.098')")
+afterIocRunning("dbpf('$(PREFIX)$(S):vSizeC1', '2')")
+afterIocRunning("dbpf('$(PREFIX)$(S):vSizeC2', '1.098')")

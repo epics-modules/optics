@@ -16,4 +16,4 @@
 
 ### multilayer monochromator: Bragg and theta/Y/Z motors
 dbLoadRecords("$(OPTICS)/opticsApp/Db/ml_monoSeq.db","P=$(PREFIX)")
-doAfterIocInit("seq &ml_monoCtl, 'P=$(PREFIX), M_THETA=$(M_THETA1), M_THETA2=$(M_THETA2), M_Y=$(M_Y), M_Z=$(M_Z), Y_OFF=$(YOFF=0), GEOM=$(GEOM=1)'")
+afterIocRunning("seq &ml_monoCtl, 'P=$(PREFIX), M_THETA=$(M_THETA1), M_THETA2=$(M_THETA2), M_Y=$(M_Y), M_Z=$(M_Z), Y_OFF=$(YOFF=0), GEOM=$(GEOM=1)'")
