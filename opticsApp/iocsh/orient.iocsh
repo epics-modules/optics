@@ -19,4 +19,4 @@
 ### Orientation matrix, four-circle diffractometer (see seq program 'orient' below)
 dbLoadRecords("$(OPTICS)/opticsApp/Db/orient.db", "P=$(PREFIX),O=$(INSTANCE),PREC=$(PREC=6)")
 dbLoadTemplate("$(SUB=$(OPTICS)/iocsh/EXAMPLE_orient.substitutions)", "P=$(PREFIX), O=$(INSTANCE), PREC=$(PREC)")
-doAfterIocInit("seq &orient, 'P=$(PREFIX)orient$(INSTANCE):,PM=$(PREFIX),mTTH=$(M_TTH),mTH=$(M_TH),mCHI=$(M_CHI),mPHI=$(M_PHI)'")
+afterIocRunning("seq &orient, 'P=$(PREFIX)orient$(INSTANCE):,PM=$(PREFIX),mTTH=$(M_TTH),mTH=$(M_TH),mCHI=$(M_CHI),mPHI=$(M_PHI)'")

@@ -33,6 +33,6 @@ dbLoadRecords("$(OPTICS)/db/flexCapSensor.db","P=$(P),C=$(C),V=$(V),UMV=$(UMV),O
 #-
 dbLoadRecords("$(OPTICS)/db/flexCombinedMotion.db","P=$(P),M=$(M),DESC=$(DESC='cap motor'),C=$(C),EGU=$(EGU=um),LLM=$(LLM),HOME=$(HOME),HLM=$(HLM)")
 #-
-doAfterIocInit("seq(flexCombinedMotion,'P=$(P),M=$(M),C=$(C),FM=$(FM),CM=$(CM)')")
+afterIocRunning("seq(flexCombinedMotion,'P=$(P),M=$(M),C=$(C),FM=$(FM),CM=$(CM)')")
 #- Sync the target position, which is not autosaved, with the readback
-doAfterIocInit("dbpf '$(P)$(M).SYNC', '1'")
+afterIocRunning("dbpf '$(P)$(M).SYNC', '1'")
