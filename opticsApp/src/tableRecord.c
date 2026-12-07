@@ -100,8 +100,8 @@ struct trajectory {
 	short lvio;
 };
 
-static void     checkAlarms();
-static void     monitor();
+static void     checkAlarms(tableRecord *ptbl);
+static void     monitor(tableRecord *ptbl);
 static void		PrintValues(tableRecord *ptbl);
 static long     ProcessOutputLinks(tableRecord *ptbl,
 					unsigned short motor_move_mask);
@@ -165,23 +165,23 @@ epicsExportAddress(int, tableRecordDebug);
 #define initialize NULL
 static long     init_record(dbCommon *ptbl, int pass);
 static long     process(dbCommon *);
-static long     special(const DBADDR *paddr, int after);
+static long     special(DBADDR *paddr, int after);
 #define get_value NULL
 static long     cvt_dbaddr(DBADDR *paddr);
 #define get_array_info NULL
 #define put_array_info NULL
-static long		get_units(const DBADDR * paddr, char *units);
-static long     get_precision();
+static long		get_units(DBADDR * paddr, char *units);
+static long     get_precision(const DBADDR *paddr, long *precision);
 #define get_enum_str NULL
 #define get_enum_strs NULL
 #define put_enum_str NULL
-static long     get_graphic_double(const DBADDR * paddr,
+static long     get_graphic_double(DBADDR * paddr,
 					struct dbr_grDouble * pcd);
-static long     get_control_double(const DBADDR * paddr,
+static long     get_control_double(DBADDR * paddr,
 					struct dbr_ctrlDouble * pcd);
 #define get_alarm_double NULL
 
-struct rset     tableRSET = {
+rset            tableRSET = {
 	RSETNUMBER,
 	report,
 	initialize,
@@ -602,7 +602,7 @@ process(dbCommon *pcommon)
 
 
 static long
-special(const DBADDR *paddr, int after)
+special(DBADDR *paddr, int after)
 {
 	tableRecord *ptbl = (tableRecord *) (paddr->precord);
     int fieldIndex = dbGetFieldIndex(paddr);
@@ -750,7 +750,7 @@ cvt_dbaddr(DBADDR *paddr)
 
 
 static long
-get_units(const DBADDR *paddr, char *units)
+get_units(DBADDR *paddr, char *units)
 {
 	tableRecord *ptbl = (tableRecord *) paddr->precord;
     int fieldIndex = dbGetFieldIndex(paddr);
@@ -776,7 +776,7 @@ get_units(const DBADDR *paddr, char *units)
 
 
 static long 
-get_graphic_double(const DBADDR *paddr, struct dbr_grDouble *pgd)
+get_graphic_double(DBADDR *paddr, struct dbr_grDouble *pgd)
 {
 	tableRecord *ptbl = (tableRecord *) paddr->precord;
     int i, fieldIndex = dbGetFieldIndex(paddr);
@@ -793,7 +793,7 @@ get_graphic_double(const DBADDR *paddr, struct dbr_grDouble *pgd)
 
 
 static long 
-get_control_double(const DBADDR *paddr, struct dbr_ctrlDouble *pcd)
+get_control_double(DBADDR *paddr, struct dbr_ctrlDouble *pcd)
 {
 	tableRecord *ptbl = (tableRecord *) paddr->precord;
     int i, fieldIndex = dbGetFieldIndex(paddr);

@@ -5,6 +5,9 @@ include $(TOP)/configure/CONFIG
 #  ADD MACRO DEFINITIONS AFTER THIS LINE
 #=============================
 
+# For base-7
+USR_CPPFLAGS += -DUSE_TYPED_RSET
+
 #PROD_HOST += caExample
 #caExample_SRCS	+= caExample.c
 #caExample_LIBS	+= ca
