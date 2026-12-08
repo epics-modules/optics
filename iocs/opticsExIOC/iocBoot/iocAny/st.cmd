@@ -67,7 +67,7 @@ strcpy configstr, "P=xxx:,Q=Table1s,T=table1s,M0X=m1,M0Y=m2,M1Y=m3,M2X=m4,M2Y=m5
 
 # monochromator support with soft-motor-record front end
 #dbLoadRecords("$(OPTICS)/db/kohzuSeq_soft.db","P=xxx:,MONO=Kohzu1:,M_THETA=m1,M_Y=m2,M_Z=m3,yOffLo=17.4999,yOffHi=17.5001")
-#doAfterIocInit("seq &kohzuCtl_soft, 'P=xxx:, MONO=Kohzu1:, M_THETA=m1, M_Y=m2, M_Z=m3, GEOM=1, logfile=kohzuCtl.log'")
+#afterIocRunning("seq &kohzuCtl_soft, 'P=xxx:, MONO=Kohzu1:, M_THETA=m1, M_Y=m2, M_Z=m3, GEOM=1, logfile=kohzuCtl.log'")
 
 # Spherical grating monochromator
 dbLoadRecords("$(OPTICS)/db/SGM.db","P=xxx:,N=1,M_x=m7,M_rIn=m6,M_rOut=m8,M_g=m9")

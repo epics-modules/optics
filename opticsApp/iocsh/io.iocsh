@@ -9,4 +9,4 @@
 
 #- Io calculation
 dbLoadRecords("$(OPTICS)/opticsApp/Db/Io.db","P=$(PREFIX)Io:")
-doAfterIocInit("seq &Io, 'P=$(PREFIX)Io:,MONO=$(MONO),VSC=$(VSC)'")
+afterIocRunning("seq &Io, 'P=$(PREFIX)Io:,MONO=$(MONO),VSC=$(VSC)'")
