@@ -9,6 +9,7 @@ DBD += $(PROD_NAME).dbd
 $(PROD_NAME)_DBD += base.dbd
 
 # Modules with cfg-deps support -- auto-discovered
+$(PROD_NAME)_DBD += $(STD_IOC_DBDS)
 $(PROD_NAME)_DBD += $(OPTICS_IOC_DBDS)
 $(PROD_NAME)_DBD += $(CALC_IOC_DBDS)
 $(PROD_NAME)_DBD += $(BUSY_IOC_DBDS)
@@ -25,6 +26,7 @@ $(PROD_NAME)_SRCS_DEFAULT += $(PROD_NAME)Main.cpp
 $(PROD_NAME)_SRCS_vxWorks += -nil-
 
 # Modules with cfg-deps support
+$(PROD_NAME)_LIBS += $(STD_IOC_LIBS)
 $(PROD_NAME)_LIBS += $(OPTICS_IOC_LIBS)
 $(PROD_NAME)_LIBS += $(CALC_IOC_LIBS)
 $(PROD_NAME)_LIBS += $(BUSY_IOC_LIBS)
