@@ -168,9 +168,16 @@ monitor LOCK;
 sync LOCK needRecalc;
 
 /* Define array of filters activators */
+evflag  setChanged;
 int     SET[MAX_FILTERS];
 assign  SET to {};
 monitor SET;
+sync    SET setChanged;
+
+/* Shadow array: the last value the SNL program itself wrote to each :Set.
+** Used to distinguish a direct user change to :Set from a change that
+** originated at the hardware output (external agent). */
+int     LAST_SET[MAX_FILTERS];
 
 /* Define array for the enable/disable status of the filters */
 int     ENBL[MAX_FILTERS];
@@ -385,6 +392,16 @@ static double calcTrans(double keV,
 
         sprintf(MSGE, "Initialising ..."); pvPut(MSGE); strcpy(MSGE, "");
         efClear(EvFlgTRANSM_SETPT);
+
+        /* Seed the shadow array with the current :Set values so that the
+        ** existing filter positions are not misattributed as user changes
+        ** on the first reconciliation pass. */
+        for(i = 0; i < nFltrs; i++) {
+          pvGet(SET[i]);
+          LAST_SET[i] = SET[i];
+        }
+        efClear(setChanged);
+
         TRANSM_UP = 0; pvPut(TRANSM_UP);
         TRANSM_DN = 0; pvPut(TRANSM_DN);
         efSet(needRecalc);
@@ -449,6 +466,16 @@ static double calcTrans(double keV,
         if (DEBUG & 0x1) printf("%s: External IO event flag was set\n", name);
       } state update_filters
 
+      /* A :Set record was written directly (e.g. a manual In/Out button).
+      ** The STATUS_BUSY path also fires on a :Set write, but with an
+      ** asynchronous output driver the hardware readback (:OutGet) may still
+      ** be stale when update_filters runs.  Routing the :Set change here,
+      ** combined with the LAST_SET attribution in update_filters, ensures the
+      ** user's change is honored rather than reverted. */
+      when (efTestAndClear(setChanged)) {
+        if (DEBUG & 0x1) printf("%s: :Set changed directly\n", name);
+      } state update_filters
+
     }
 
 
@@ -467,14 +494,35 @@ static double calcTrans(double keV,
           efClear(externalIO);  /* Is this needed?  It probably should not be. */
           pvGet(SET[i]);
           if (SET[i] != OUTGET[i]) {
-            /* We mustn't write to SET[i] unless OUTGET[i] is different, because
+            /* We mustn't write to SET[i] unless it is different, because
 	     * writing processes, which sets STATUS_UPDATE, which brings us back
              * here, causing an infinite loop.
+             *
+             * SET[i] and OUTGET[i] can disagree for two reasons:
+             *   1. The user wrote :Set directly (e.g. a manual In/Out button).
+             *      With an asynchronous output driver, :OutGet may still be
+             *      stale here, so we must NOT revert :Set to OUTGET.  Instead,
+             *      re-assert :Set so its FLNK drives the hardware output.
+             *   2. An external agent changed the hardware output.  In that case
+             *      :Set still matches what we last wrote, so reconcile it to the
+             *      actual hardware readback.
+             * LAST_SET[i] records the value the SNL itself last wrote to :Set,
+             * which lets us tell these two cases apart.
              */
-            SET[i] = OUTGET[i];
-            pvPut(SET[i]);
-            sprintf(MSGE, "Filter state set by external agent.");
-            pvPut(MSGE);
+            if (SET[i] != LAST_SET[i]) {
+              /* Case 1: user changed :Set directly.  Honor it. */
+              pvPut(SET[i]);
+              LAST_SET[i] = SET[i];
+              sprintf(MSGE, "Filter %d set by user.", i+1);
+              pvPut(MSGE);
+            } else {
+              /* Case 2: hardware/external agent changed the output. */
+              SET[i] = OUTGET[i];
+              pvPut(SET[i]);
+              LAST_SET[i] = SET[i];
+              sprintf(MSGE, "Filter state set by external agent.");
+              pvPut(MSGE);
+            }
           }
         }
 
@@ -784,6 +832,7 @@ static double calcTrans(double keV,
               if(fltrsIn[ind] & (1 << j)) {
                 if(SET[j] == 0) doWait = 1;
                 SET[j] = 1; pvPut(SET[j]);
+                LAST_SET[j] = SET[j];
               }
             }
           }
@@ -801,6 +850,7 @@ static double calcTrans(double keV,
               if((fltrsIn[ind] & (1 << j)) == 0) {
                 if(SET[j] == 1) doWait = 1;
                 SET[j] = 0; pvPut(SET[j]);
+                LAST_SET[j] = SET[j];
               }
             }
           }

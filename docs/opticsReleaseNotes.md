@@ -17,6 +17,10 @@ Release 2-15 (unreleased)
 ---------------------------
 
 - **Build fix** -- Fixed C23 build issues.
+- **filterDrive.st manual filter control** -- Fixed manual filter In/Out
+  buttons being reverted while the SNL program runs with an asynchronous
+  output driver. Direct writes to a `Fi<N>:Set` record are now honored
+  instead of being overwritten by a stale hardware readback.
 
 Release 2-14 (Jun. 5 2023)
 ---------------------------
