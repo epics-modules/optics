@@ -13,10 +13,30 @@ nav_order: 2
 - TOC
 {:toc}
 
-Release 2-15 (unreleased)
+Release 2-15 (December 14, 2026)
 ---------------------------
 
-- **Build fix** -- Fixed C23 build issues.
+- **Bragg-gap monochromator support** -- Added support for Bragg-gap
+  monochromators, including `monoModes.db`, energy/wavelength transforms,
+  the `simpleMono.iocsh` startup, and operator screens.
+- **Simple mono pseudomotor sync** -- Added a sync PV/button to synchronize
+  all pseudomotors in the Bragg-gap monochromator (#23). Fixed a typo in
+  `monoModes_settings.req` where some mbbo string fields read NNST/TNST
+  instead of NIST/TEST.
+- **BraggAAO high limit** -- Raised the `BraggAAO` lattice-parameter high
+  limit from 20 to 100 Angstroms to accommodate multilayer substrates.
+- **VMAS variable mask aperture** -- Updated the variable mask aperture slit
+  support to handle multiple assemblies and fixed a re-sizing issue on the
+  calibration screen. Corrected the HHL Yaw constants.
+- **flexCombinedMotion retries** -- Added a `maxRetries` PV so combined-motion
+  flexure stages give up after a configurable number of coarse-motor retries.
+- **Build fix** -- Fixed C23 build issues in the table record support
+  declarations (#30).
+- **pf4 filter calculations** -- Fixed three errors in the XIA PF4 filter
+  support: the glass absorption term is now guarded like the other materials
+  (#25); `OtherAbsorptionLength` interpolation used the wrong bracketing
+  interval and could read past the end of the table (#27); and an unknown or
+  out-of-range "Other" material is no longer silently treated as opaque (#27).
 - **filterDrive.st manual filter control** -- Fixed manual filter In/Out
   buttons being reverted while the SNL program runs with an asynchronous
   output driver. Direct writes to a `Fi<N>:Set` record are now honored
@@ -30,6 +50,13 @@ Release 2-15 (unreleased)
   database, but the sequence only reacted to a value-change monitor; a
   same-value write left busy set with no event to clear it. The sequence now
   also responds to the busy record changing.
+- **2slit RelToCenter limits** -- Corrected the `2slit.db` RelToCenter slit
+  drive-limit calculations (#28).
+- **kohzu_mono.iocsh YOFF_LO** -- Made the `YOFF_LO` macro actually optional
+  (defaults to 0) as documented.
+- **Operator screen fixes** -- Fixed overlapping help text on `fb_epid.adl`
+  and `fb_epid.ui` (#19), and added links from `4slitGraphic_soft` to
+  `2slit_soft` so slit positions can be redefined (#20).
 
 Release 2-14 (Jun. 5 2023)
 ---------------------------
