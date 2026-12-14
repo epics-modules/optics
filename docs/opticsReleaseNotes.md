@@ -24,6 +24,12 @@ Release 2-15 (unreleased)
 - **fb_epid.db I/O Intr error** -- Fixed `scanAdd: I/O Intr not valid (no
   DSET)` at iocInit. The `:outpv` sseq record used an unsupported `I/O Intr`
   scan; it now processes on change of the output PV name via a CP input link.
+- **kohzuCtl.st stuck on same-value move** -- Fixed the monochromator hanging
+  in the "Moving" (busy) state when a control (energy, wavelength, or theta) is
+  set to its current value. The busy record is set unconditionally by the
+  database, but the sequence only reacted to a value-change monitor; a
+  same-value write left busy set with no event to clear it. The sequence now
+  also responds to the busy record changing.
 
 Release 2-14 (Jun. 5 2023)
 ---------------------------
